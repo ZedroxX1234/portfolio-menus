@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Débarcadère — Carte</title>
+<meta name="description" content="La carte du Débarcadère, brasserie et table italienne rue de la Station à Soignies. Pâtes fraîches, pizzas au feu, trappistes et bières belges.">
+<meta name="theme-color" content="#0e2119">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bottle:#0e2119;
+    --bottle-lift:#163025;
+    --brass:#c08f45;
+    --brass-lt:#ddb776;
+    --brass-wash:#f0e4cd;
+    --paper:#f7f4ed;
+    --paper-warm:#efeadf;
+    --ink:#1b241f;
+    --grey:#78817b;
+    --grey-lt:#a3aba5;
+    --rule:#e0dbd0;
+    --rule-soft:#eae5db;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  ::selection{background:var(--brass);color:#fff}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* ══════════ HERO ══════════ */
+  .hero{
+    background:var(--bottle);color:var(--paper);
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 78% 8%,rgba(192,143,69,.16),transparent 62%);
+  }
+  .hero-in{
+    position:relative;width:100%;max-width:1080px;margin:0 auto;
+    padding:54px 28px 44px;
+  }
+  .hero-kicker{
+    font-family:'Instrument Serif',serif;font-style:italic;
+    font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--brass-lt);
+    margin-bottom:.35em;
+  }
+  .wordmark{
+    font-family:'Instrument Serif',serif;font-weight:400;
+    font-size:clamp(3.6rem,15vw,10rem);
+    line-height:.84;letter-spacing:-.025em;
+    margin-bottom:.32em;
+  }
+  .hero-line{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 30px;
+    padding-top:22px;border-top:1px solid rgba(247,244,237,.17);
+    font-size:.95rem;color:#b2bdb6;
+  }
+  .hero-line a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:1px}
+  .hero-line a:hover{color:var(--brass-lt);border-color:var(--brass-lt)}
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:30px;
+    background:var(--brass);color:#14241b;text-decoration:none;
+    font-weight:600;font-size:.97rem;padding:14px 28px;border-radius:2px;
+    transition:background .18s var(--ease),transform .18s var(--ease);
+  }
+  .hero-cta:hover{background:var(--brass-lt);transform:translateY(-1px)}
+  .hero-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.1}
+
+  /* entrée unique au chargement — appliquée seulement si le mouvement est accepté,
+     pour que le texte reste toujours visible dans le cas contraire */
+  @media (prefers-reduced-motion:no-preference){
+    .reveal>*{opacity:0;transform:translateY(14px);animation:rise .85s var(--ease) forwards}
+    .reveal>*:nth-child(1){animation-delay:.05s}
+    .reveal>*:nth-child(2){animation-delay:.13s}
+    .reveal>*:nth-child(3){animation-delay:.26s}
+    .reveal>*:nth-child(4){animation-delay:.34s}
+  }
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ══════════ BARRE ══════════ */
+  .bar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(247,244,237,.93);backdrop-filter:blur(14px) saturate(1.3);
+    border-bottom:1px solid var(--rule);
+  }
+  .bar-in{max-width:1080px;margin:0 auto;padding:13px 28px 0}
+
+  .find{position:relative}
+  .find svg{
+    position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:17px;height:17px;stroke:var(--grey-lt);fill:none;stroke-width:1.9;pointer-events:none;
+  }
+  .find input{
+    width:100%;padding:9px 0 9px 28px;border:0;border-bottom:1px solid var(--rule);
+    background:transparent;font-family:inherit;font-size:1.02rem;color:var(--ink);
+    transition:border-color .2s var(--ease);
+  }
+  .find input::placeholder{color:var(--grey-lt)}
+  .find input:focus{outline:none;border-bottom-color:var(--brass)}
+  .find input:focus+svg{stroke:var(--brass)}
+  .clear{
+    position:absolute;right:0;top:50%;transform:translateY(-50%);
+    border:0;background:none;color:var(--grey-lt);cursor:pointer;font-size:1.25rem;
+    line-height:1;padding:4px 6px;display:none;
+  }
+  .clear:hover{color:var(--ink)}
+  .find.has .clear{display:block}
+
+  .diets{display:flex;gap:7px;flex-wrap:wrap;padding:11px 0 2px}
+  .diet{
+    font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:.005em;
+    padding:4px 12px 5px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--rule);background:transparent;color:var(--grey);
+    transition:all .17s var(--ease);
+  }
+  .diet:hover{border-color:var(--grey-lt);color:var(--ink)}
+  .diet[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+  .jump{
+    display:flex;align-items:center;gap:0;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    margin-top:4px;
+  }
+  .jump::-webkit-scrollbar{display:none}
+  .jump button{
+    font-family:inherit;font-size:.87rem;font-weight:500;white-space:nowrap;
+    padding:12px 13px 11px;border:0;background:none;color:var(--grey);cursor:pointer;
+    border-bottom:2px solid transparent;transition:color .17s var(--ease),border-color .17s var(--ease);
+  }
+  .jump button:hover{color:var(--ink)}
+  .jump button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+  .jump .div{width:1px;height:14px;background:var(--rule);margin:0 10px;flex:none}
+
+  /* ══════════ CARTE ══════════ */
+  main{max-width:760px;margin:0 auto;padding:0 28px 110px}
+
+  .tally{
+    font-size:.82rem;color:var(--grey);
+    padding:26px 0 2px;min-height:44px;
+  }
+  .tally b{color:var(--ink);font-weight:600}
+
+  .course{padding-top:38px;scroll-margin-top:180px}
+  .course-top{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .course-top h2{
+    font-family:'Instrument Serif',serif;font-weight:400;
+    font-size:clamp(1.65rem,4vw,2.1rem);letter-spacing:-.01em;line-height:1.1;
+  }
+  .course-top i{
+    font-family:'Instrument Serif',serif;font-style:italic;
+    font-size:1rem;color:var(--brass);
+  }
+  .course-top em{
+    margin-left:auto;font-style:normal;font-size:.76rem;color:var(--grey-lt);
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .course-rule{height:1px;background:var(--ink);margin-bottom:10px}
+  .course-note{
+    font-size:.8rem;color:var(--grey);padding:8px 0 2px;
+  }
+  .course-note b{color:var(--ink);font-weight:600}
+
+  .dish{
+    padding:15px 10px;margin:0 -10px;border-radius:3px;
+    border-bottom:1px solid var(--rule-soft);
+    transition:background .16s var(--ease);
+  }
+  .dish:last-of-type{border-bottom:0}
+  @media (hover:hover){
+    .dish:hover{background:var(--paper-warm)}
+    .dish:hover .cost{color:var(--brass)}
+  }
+  .dish-top{display:flex;align-items:baseline;gap:8px}
+  .dish-name{font-weight:500;font-size:1.04rem;letter-spacing:-.004em}
+  .dish-sub{font-size:.885rem;color:var(--grey);margin-top:4px;line-height:1.45;max-width:46ch}
+  .lead{
+    flex:1 1 auto;min-width:20px;height:.68em;align-self:baseline;
+    border-bottom:1px dotted var(--rule);
+  }
+  .cost{
+    flex:none;font-size:1.02rem;font-weight:500;white-space:nowrap;
+    font-variant-numeric:tabular-nums;transition:color .16s var(--ease);
+  }
+
+  .marks{display:inline-flex;gap:5px;margin-left:9px;transform:translateY(-1px)}
+  .mark{
+    font-size:.64rem;font-weight:600;letter-spacing:.02em;
+    padding:2px 7px 3px;border-radius:999px;border:1px solid currentColor;
+  }
+  .m-veg{color:#4f7a44}
+  .m-gf{color:#9a7524}
+  .m-hot{color:#b0523a}
+  mark{background:var(--brass-wash);color:inherit;padding:0 2px;border-radius:2px}
+
+  .void{text-align:center;padding:90px 20px;display:none}
+  .void p{font-family:'Instrument Serif',serif;font-size:1.6rem;margin-bottom:8px}
+  .void span{color:var(--grey);font-size:.92rem}
+
+  /* ══════════ BOUTON FLOTTANT ══════════ */
+  .dock{
+    position:fixed;left:50%;bottom:20px;transform:translate(-50%,120%);
+    z-index:60;display:inline-flex;align-items:center;gap:9px;
+    background:var(--bottle);color:var(--paper);text-decoration:none;
+    font-weight:600;font-size:.93rem;padding:13px 24px;border-radius:999px;
+    box-shadow:0 6px 28px rgba(14,33,25,.3);
+    transition:transform .4s var(--ease);
+  }
+  .dock.on{transform:translate(-50%,0)}
+  .dock svg{width:15px;height:15px;stroke:var(--brass-lt);fill:none;stroke-width:2.1}
+  @media (min-width:860px){.dock{display:none}}
+
+  /* ══════════ PIED ══════════ */
+  .foot{background:var(--bottle);color:#9aa8a0;padding:62px 28px 54px;text-align:center}
+  .foot-name{
+    font-family:'Instrument Serif',serif;font-size:2rem;color:var(--paper);
+    margin-bottom:14px;letter-spacing:-.01em;
+  }
+  .foot p{font-size:.92rem;margin-bottom:5px}
+  .foot a{color:var(--brass-lt);text-decoration:none;border-bottom:1px solid transparent}
+  .foot a:hover{border-bottom-color:var(--brass-lt)}
+  .foot-sig{
+    margin-top:34px;padding-top:22px;
+    border-top:1px solid rgba(247,244,237,.12);
+    font-size:.77rem;color:#6d7a73;
+  }
+  .foot-sig a{color:#8a9790}
+
+  @media (max-width:620px){
+    .hero-in{padding:40px 22px 32px}
+    .bar-in{padding:11px 22px 0}
+    main{padding:0 22px 120px}
+    .course{scroll-margin-top:196px}
+    .lead{display:none}
+    .dish-top{gap:14px;justify-content:space-between}
+    .dish-name{flex:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in reveal">
+    <p class="hero-kicker">Brasserie &amp; table italienne</p>
+    <h1 class="wordmark">Le&nbsp;Débarcadère</h1>
+    <div class="hero-line">
+      <span>Rue de la Station 90 — 7060 Soignies</span>
+      <a href="tel:+32475785825">0475 78 58 25</a>
+      <span>Service 12h – 14h30 · 18h – 22h</span>
+    </div>
+    <a class="hero-cta" href="tel:+32475785825">
+      <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Réserver une table
+    </a>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="find" id="findWrap">
+      <input id="q" type="search" placeholder="Chercher un plat, un ingrédient, une bière…" autocomplete="off" aria-label="Chercher dans la carte">
+      <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.2-4.2"/></svg>
+      <button class="clear" id="clear" aria-label="Effacer la recherche">&times;</button>
+    </div>
+    <div class="diets">
+      <button class="diet" data-diet="veg" aria-pressed="false">Végétarien</button>
+      <button class="diet" data-diet="gf" aria-pressed="false">Sans gluten</button>
+      <button class="diet" data-diet="hot" aria-pressed="false">Relevé</button>
+    </div>
+    <nav class="jump" id="jump" aria-label="Aller à une partie de la carte"></nav>
+  </div>
+</div>
+
+<main>
+  <p class="tally" id="tally"></p>
+  <div id="card"></div>
+  <div class="void" id="void">
+    <p>Rien à cette recherche</p>
+    <span>Essayez un autre mot, ou retirez un filtre.</span>
+  </div>
+</main>
+
+<a class="dock" id="dock" href="tel:+32475785825">
+  <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+  Réserver
+</a>
+
+<footer class="foot">
+  <p class="foot-name">Le Débarcadère</p>
+  <p>Rue de la Station 90 — 7060 Soignies</p>
+  <p><a href="tel:+32475785825">0475 78 58 25</a></p>
+  <p class="foot-sig">Carte de démonstration — <a href="https://mp-webdesign.netlify.app/">Mathéo Peccenini</a></p>
+</footer>
+
+<script>
+const CARD = [
+ {id:"entrees", nom:"Entrées", it:"Antipasti", grp:"cuisine", items:[
+   {n:"Antipasto à l'italienne", d:"Charcuteries, fromages et légumes marinés", p:"16,50"},
+   {n:"Caprese", d:"Mozzarella, tomates, basilic, huile d'olive", p:"12,00", veg:1},
+   {n:"Cotechino", d:"Saucisse italienne, lentilles", p:"13,50"},
+   {n:"Paysanne", d:"Assiette froide garnie", p:"13,00"},
+   {n:"Assiette de fromages", d:"Sélection de fromages affinés", p:"14,00", veg:1}
+ ]},
+ {id:"soupes", nom:"Soupes", it:"Zuppe", grp:"cuisine", items:[
+   {n:"Minestrone", d:"Soupe de légumes à l'italienne", p:"7,50", veg:1},
+   {n:"Tortellini in brodo", d:"Tortellini en bouillon de volaille", p:"9,00"}
+ ]},
+ {id:"salades", nom:"Salades", it:"Insalate", grp:"cuisine", items:[
+   {n:"Salade caprese", d:"Mozzarella, tomates, basilic", p:"14,00", veg:1},
+   {n:"Salade niçoise", d:"Thon, œuf, olives, haricots verts, anchois", p:"16,00"},
+   {n:"Salade de la mer", d:"Fruits de mer, scampis, crudités", p:"19,50"}
+ ]},
+ {id:"pates", nom:"Pâtes", it:"Primi", grp:"cuisine", note:"Demi-portion sur demande — 9,50 €", items:[
+   {n:"Spaghetti bolognese", d:"Sauce tomate et viande mijotée", p:"15,00"},
+   {n:"Penne all'amatriciana", d:"Tomate, guanciale, pecorino, piment", p:"16,00", hot:1},
+   {n:"Penne arrabbiata", d:"Tomate, ail, piment", p:"14,50", veg:1, hot:1},
+   {n:"Penne aux quatre fromages", d:"Gorgonzola, parmesan, mozzarella, pecorino", p:"16,50", veg:1},
+   {n:"Spaghetti aglio e olio", d:"Ail, huile d'olive, peperoncino", p:"13,50", veg:1, hot:1},
+   {n:"Lasagne maison", d:"Préparée sur place", p:"16,00"},
+   {n:"Pasta e fagioli", d:"Pâtes et haricots, recette traditionnelle", p:"14,00", veg:1},
+   {n:"Tagliatelle gratinées", d:"Jambon, crème, gratinées au four", p:"16,50"},
+   {n:"Tagliatelle au sanglier", d:"Ragoût mijoté, de saison", p:"19,50"},
+   {n:"Spaghetti aux fruits de mer", d:"Ou aux scampis, au choix", p:"20,00"}
+ ]},
+ {id:"pizzas", nom:"Pizzas", it:"Pizze", grp:"cuisine", note:"Deux tailles — <b>petite</b> Ø 22 cm · <b>moyenne</b> Ø 28 cm", items:[
+   {n:"Margherita", d:"Tomate, mozzarella, basilic", p:"11,00 / 14,00", veg:1},
+   {n:"Misto", d:"Garniture mixte de la maison", p:"13,50 / 17,00"},
+   {n:"Malibu", d:"Tomate, mozzarella, ananas, jambon", p:"13,00 / 16,50"},
+   {n:"Diavola", d:"Tomate, mozzarella, salami piquant", p:"13,00 / 16,50", hot:1},
+   {n:"Quattro stagioni", d:"Jambon, champignons, artichauts, olives", p:"14,00 / 17,50"},
+   {n:"Vegetariana", d:"Légumes grillés de saison", p:"13,00 / 16,50", veg:1}
+ ]},
+ {id:"viandes", nom:"Viandes", it:"Secondi", grp:"cuisine", items:[
+   {n:"Polpettone grillé", d:"Pain de viande à l'italienne, grillé", p:"18,50"},
+   {n:"Brochettes de bœuf", d:"Grillées, frites et salade", p:"21,00"},
+   {n:"Assiette mixte", d:"Sélection de grillades", p:"23,50"}
+ ]},
+ {id:"snack", nom:"Petite faim", it:"Spuntini", grp:"cuisine", items:[
+   {n:"Croque-monsieur nature", d:"Jambon, fromage", p:"7,50"},
+   {n:"Croque-monsieur garni", d:"Salade et crudités", p:"10,50"},
+   {n:"Cervelas", d:"Sauce au choix", p:"8,00"}
+ ]},
+ {id:"desserts", nom:"Desserts", it:"Dolci", grp:"cuisine", items:[
+   {n:"Tiramisu", d:"Préparé maison", p:"7,50", veg:1},
+   {n:"Cassata siciliana", d:"Glace aux fruits confits", p:"7,00", veg:1},
+   {n:"Tartufo", d:"Truffé chocolat, cœur coulant", p:"7,50", veg:1},
+   {n:"Dame blanche", d:"Vanille, chocolat chaud, chantilly", p:"7,00", veg:1},
+   {n:"Brésilienne", d:"Vanille, caramel, noisettes", p:"7,00", veg:1},
+   {n:"Tranche milanaise", d:"Glace panachée", p:"6,50", veg:1},
+   {n:"Boule de glace", d:"Vanille, chocolat, amarena, moka", p:"2,50", veg:1}
+ ]},
+ {id:"trappistes", nom:"Trappistes", it:"Abbazia", grp:"boisson", items:[
+   {n:"Chimay bleue", d:"Brune, 9 % — 33 cl", p:"4,80"},
+   {n:"Chimay blanche", d:"Triple, 8 % — 33 cl", p:"4,60"},
+   {n:"Westmalle triple", d:"Blonde forte, 9,5 % — 33 cl", p:"4,80"},
+   {n:"Orval", d:"Ambrée, houblon sec — 33 cl", p:"4,80"}
+ ]},
+ {id:"bieres", nom:"Bières", it:"Birre", grp:"boisson", items:[
+   {n:"Pils", d:"25 cl · 33 cl · 50 cl", p:"2,80 / 3,40 / 5,00"},
+   {n:"Picon bière", d:"Pression, 50 cl", p:"6,50"},
+   {n:"Duvel", d:"Blonde forte — 33 cl", p:"4,50"},
+   {n:"Enghien blonde", d:"Brasserie de Silly — 33 cl", p:"4,20"},
+   {n:"Silly rouge", d:"Brune fruitée — 25 cl", p:"4,00"},
+   {n:"Super des Fagnes", d:"Blonde — 33 cl", p:"4,20"},
+   {n:"Gueuze Saint-Louis", d:"Lambic — 25 cl", p:"4,00"},
+   {n:"Gueuze Boon", d:"Lambic traditionnel — 37,5 cl", p:"6,00"},
+   {n:"Kriek bio Silly", d:"À la cerise — 25 cl", p:"4,20"},
+   {n:"Forest blanche", d:"Blanche — 33 cl", p:"4,00"},
+   {n:"Carlsberg pale ale", d:"33 cl", p:"3,80"}
+ ]},
+ {id:"aperitifs", nom:"Apéritifs", it:"Aperitivi", grp:"boisson", items:[
+   {n:"Kir royal", d:"Crème de cassis, mousseux", p:"8,50"},
+   {n:"Prosecco spritz", d:"Prosecco, Apérol, eau pétillante", p:"8,50"},
+   {n:"Batida", d:"Cocktail coco", p:"8,00"},
+   {n:"Campari", d:"Seul ou allongé", p:"6,00"},
+   {n:"Picon vin blanc", d:"", p:"6,00"},
+   {n:"Kir vin blanc", d:"", p:"5,50"},
+   {n:"Martini blanc ou rouge", d:"", p:"5,50"},
+   {n:"Pineau des Charentes", d:"", p:"5,50"},
+   {n:"Porto blanc ou rouge", d:"", p:"5,00"},
+   {n:"Pastis", d:"", p:"5,00"}
+ ]},
+ {id:"digestifs", nom:"Digestifs", it:"Liquori", grp:"boisson", items:[
+   {n:"Vodka", d:"Nature ou allongée", p:"6,50"},
+   {n:"Rhum raisin", d:"", p:"6,50"},
+   {n:"Amaretto", d:"", p:"6,00"},
+   {n:"Baileys", d:"", p:"6,00"},
+   {n:"Crème de cassis", d:"", p:"5,00"},
+   {n:"Crème de menthe", d:"", p:"5,00"}
+ ]},
+ {id:"fraiches", nom:"Sans alcool", it:"Bibite", grp:"boisson", items:[
+   {n:"Coca-Cola", d:"Normal ou zéro", p:"2,80", veg:1, gf:1},
+   {n:"Sprite", d:"", p:"2,80", veg:1, gf:1},
+   {n:"Fanta", d:"", p:"2,80", veg:1, gf:1},
+   {n:"Schweppes", d:"Tonic ou agrumes", p:"3,00", veg:1, gf:1},
+   {n:"Ice tea", d:"", p:"2,80", veg:1, gf:1},
+   {n:"Looza", d:"Jus de fruits, plusieurs parfums", p:"3,00", veg:1, gf:1},
+   {n:"Red Bull", d:"", p:"4,00", gf:1},
+   {n:"Crème grenadine", d:"", p:"2,60", veg:1, gf:1},
+   {n:"Cecemel froid", d:"Lait chocolaté", p:"3,00", veg:1, gf:1},
+   {n:"Eau plate ou pétillante", d:"50 cl · 1 L", p:"2,50 / 4,50", veg:1, gf:1}
+ ]},
+ {id:"chaudes", nom:"Chaudes", it:"Caffetteria", grp:"boisson", items:[
+   {n:"Café", d:"Expresso ou allongé", p:"2,60", veg:1, gf:1},
+   {n:"Cappuccino", d:"", p:"3,60", veg:1, gf:1},
+   {n:"Lait russe", d:"Café au lait", p:"3,20", veg:1, gf:1},
+   {n:"Déca", d:"", p:"2,60", veg:1, gf:1},
+   {n:"Thés et infusions", d:"Plusieurs parfums", p:"2,80", veg:1, gf:1},
+   {n:"Cecemel chaud", d:"Avec ou sans chantilly", p:"3,20 / 3,80", veg:1, gf:1}
+ ]}
+];
+
+const MARKS = {veg:['m-veg','Végé'], gf:['m-gf','Sans gluten'], hot:['m-hot','Relevé']};
+const flat = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const esc  = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+const card   = document.getElementById('card');
+const jump   = document.getElementById('jump');
+const tally  = document.getElementById('tally');
+const voidEl = document.getElementById('void');
+const q      = document.getElementById('q');
+const findW  = document.getElementById('findWrap');
+const clear  = document.getElementById('clear');
+const dock   = document.getElementById('dock');
+
+card.innerHTML = CARD.map(c => `
+  <section class="course" id="${c.id}" data-course>
+    <div class="course-top">
+      <h2>${c.nom}</h2><i>${c.it}</i><em data-tick></em>
+    </div>
+    <div class="course-rule"></div>
+    ${c.note ? `<p class="course-note">${c.note}</p>` : ''}
+    ${c.items.map(i => `
+      <div class="dish" data-dish data-find="${flat(i.n+' '+(i.d||''))}"
+           ${i.veg?'data-veg':''} ${i.gf?'data-gf':''} ${i.hot?'data-hot':''}>
+        <div class="dish-top">
+          <span class="dish-name">${i.n}</span><span class="marks">${Object.keys(MARKS).filter(k=>i[k]).map(k=>`<span class="mark ${MARKS[k][0]}">${MARKS[k][1]}</span>`).join('')}</span>
+          <i class="lead"></i>
+          <span class="cost">${i.p}&nbsp;€</span>
+        </div>
+        ${i.d ? `<p class="dish-sub">${i.d}</p>` : ''}
+      </div>`).join('')}
+  </section>`).join('');
+
+let marker = '<button data-to="all" aria-pressed="true">Tout</button>';
+let lastGrp = 'cuisine';
+CARD.forEach(c => {
+  if(c.grp !== lastGrp){ marker += '<span class="div"></span>'; lastGrp = c.grp; }
+  marker += `<button data-to="${c.id}" aria-pressed="false">${c.nom}</button>`;
+});
+jump.innerHTML = marker;
+
+const diets = new Set();
+let only = 'all';
+const TOTAL = document.querySelectorAll('[data-dish]').length;
+
+function run(){
+  const term = flat(q.value.trim());
+  findW.classList.toggle('has', q.value.length > 0);
+  let count = 0;
+
+  document.querySelectorAll('[data-course]').forEach(course => {
+    const courseOk = only === 'all' || course.id === only;
+    let seen = 0;
+
+    course.querySelectorAll('[data-dish]').forEach(dish => {
+      const hitText = !term || dish.dataset.find.includes(term);
+      const hitDiet = [...diets].every(d => dish.hasAttribute('data-' + d));
+      const ok = courseOk && hitText && hitDiet;
+      dish.style.display = ok ? '' : 'none';
+
+      const nameEl = dish.querySelector('.dish-name');
+      nameEl.innerHTML = (ok && term)
+        ? nameEl.textContent.replace(new RegExp('('+esc(term)+')','gi'), '<mark>$1</mark>')
+        : nameEl.textContent;
+      if(ok) seen++;
+    });
+
+    course.style.display = (courseOk && seen) ? '' : 'none';
+    course.querySelector('[data-tick]').textContent = seen ? seen : '';
+    count += seen;
+  });
+
+  voidEl.style.display = count ? 'none' : 'block';
+  tally.innerHTML = (term || diets.size || only !== 'all')
+    ? `<b>${count}</b> ${count > 1 ? 'résultats' : 'résultat'}`
+    : `<b>${TOTAL}</b> plats et boissons — cherchez, filtrez, ou parcourez`;
+}
+
+jump.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  only = b.dataset.to;
+  jump.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+  const y = document.querySelector('main').offsetTop - 12;
+  if(window.scrollY > y) window.scrollTo({top: y, behavior: 'smooth'});
+});
+
+document.querySelectorAll('.diet').forEach(b => {
+  b.addEventListener('click', () => {
+    const d = b.dataset.diet;
+    diets.has(d) ? diets.delete(d) : diets.add(d);
+    b.setAttribute('aria-pressed', String(diets.has(d)));
+    run();
+  });
+});
+
+q.addEventListener('input', run);
+clear.addEventListener('click', () => { q.value = ''; q.focus(); run(); });
+
+const heroH = () => document.querySelector('.hero').offsetHeight;
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    dock.classList.toggle('on', window.scrollY > heroH() * .85);
+    ticking = false;
+  });
+}, {passive:true});
+
+run();
+</script>
+</body>
+</html>
